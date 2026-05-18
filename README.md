@@ -1,0 +1,2 @@
+# waprivacy
+blur for whatsapp
