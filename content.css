@@ -1,0 +1,62 @@
+/* -----------------------------------------
+   LEFT PANE: CHAT LIST ONLY
+----------------------------------------- */
+/* Force selectors to only apply INSIDE the left sidebar (#pane-side) */
+body.wa-privacy-enabled #pane-side div[role="listitem"], 
+body.wa-privacy-enabled #pane-side div[role="row"], 
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"] {
+    transition: filter 0.3s ease;
+    filter: blur(5px);
+}
+
+/* Hover to temporarily unblur in the left pane */
+body.wa-privacy-enabled #pane-side div[role="listitem"]:hover, 
+body.wa-privacy-enabled #pane-side div[role="row"]:hover, 
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"]:hover {
+    filter: blur(0px) !important;
+}
+
+/* Class added via JS to lock unblur */
+body.wa-privacy-enabled #pane-side div[role="listitem"].wa-privacy-unblurred, 
+body.wa-privacy-enabled #pane-side div[role="row"].wa-privacy-unblurred, 
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"].wa-privacy-unblurred {
+    filter: blur(0px) !important;
+}
+
+/* Base button styles */
+.wa-privacy-toggle-btn {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-family: sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    z-index: 10000; 
+}
+
+/* Left pane specific button styles */
+body.wa-privacy-enabled #pane-side .wa-privacy-left-btn {
+    position: absolute;
+    right: 20px; 
+    top: 50%;
+    transform: translateY(-50%);
+    display: none; 
+}
+
+/* Show button on hover */
+body.wa-privacy-enabled #pane-side div[role="listitem"]:hover .wa-privacy-left-btn,
+body.wa-privacy-enabled #pane-side div[role="row"]:hover .wa-privacy-left-btn,
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"]:hover .wa-privacy-left-btn {
+    display: block;
+}
+
+/* Unlocked state appearance */
+.wa-privacy-unblurred .wa-privacy-toggle-btn {
+    background-color: #25d366 !important; 
+    color: white !important;
+    border-color: #128c7e !important;
+}

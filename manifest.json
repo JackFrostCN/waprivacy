@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Privacy Blur",
+  "version": "1.0",
+  "description": "Blurs WhatsApp Web chats with global toggle and specific chat unlock.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://web.whatsapp.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "WhatsApp Privacy",
+    "default_popup": "popup.html"
+  }
+}
