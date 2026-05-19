@@ -1,2 +1,2 @@
 # waprivacy
-blur for whatsapp
+blur for whatsapp chat names list
