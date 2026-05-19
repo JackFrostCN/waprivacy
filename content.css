@@ -7,20 +7,30 @@ body.wa-privacy-enabled #pane-side div[role="row"],
 body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"] {
     transition: filter 0.3s ease;
     filter: blur(5px);
+    will-change: filter;
+    transform: translateZ(0); /* Hardware acceleration */
 }
 
 /* Hover to temporarily unblur in the left pane */
 body.wa-privacy-enabled #pane-side div[role="listitem"]:hover, 
 body.wa-privacy-enabled #pane-side div[role="row"]:hover, 
-body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"]:hover {
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"]:hover,
+body.wa-privacy-enabled #pane-side div[role="listitem"]:hover *, 
+body.wa-privacy-enabled #pane-side div[role="row"]:hover * {
     filter: blur(0px) !important;
 }
 
 /* Class added via JS to lock unblur */
 body.wa-privacy-enabled #pane-side div[role="listitem"].wa-privacy-unblurred, 
 body.wa-privacy-enabled #pane-side div[role="row"].wa-privacy-unblurred, 
-body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"].wa-privacy-unblurred {
+body.wa-privacy-enabled #pane-side div[data-testid="cell-frame-container"].wa-privacy-unblurred,
+body.wa-privacy-enabled #pane-side .wa-privacy-unblurred * {
     filter: blur(0px) !important;
+}
+
+/* Hide all toggle buttons when extension is disabled */
+body:not(.wa-privacy-enabled) .wa-privacy-toggle-btn {
+    display: none !important;
 }
 
 /* Base button styles */

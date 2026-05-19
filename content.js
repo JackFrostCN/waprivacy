@@ -44,6 +44,11 @@ function injectToggleButtons() {
     const chatItems = document.querySelectorAll('#pane-side div[role="listitem"], #pane-side div[role="row"], #pane-side div[data-testid="cell-frame-container"]');
     
     chatItems.forEach(item => {
+        // Prevent duplicate buttons by only processing the outermost container
+        if (item.parentElement && item.parentElement.closest('.wa-privacy-processed')) return;
+        
+        item.classList.add('wa-privacy-processed');
+        
         const chatId = extractContactName(item);
         if (!chatId) return; 
         
@@ -83,9 +88,20 @@ function injectToggleButtons() {
     });
 }
 
+// Throttle injection to prevent performance issues
+let isInjecting = false;
+function scheduleInject() {
+    if (isInjecting) return;
+    isInjecting = true;
+    setTimeout(() => {
+        injectToggleButtons();
+        isInjecting = false;
+    }, 250); // Run at most once every 250ms
+}
+
 // Observe changes and inject buttons
-const observer = new MutationObserver(() => requestAnimationFrame(injectToggleButtons));
+const observer = new MutationObserver(scheduleInject);
 observer.observe(document.body, { childList: true, subtree: true });
 
 // Fallback interval
-setInterval(injectToggleButtons, 1000);
+setInterval(scheduleInject, 2000);
